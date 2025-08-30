@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akisha වෙබ් අඩවිය</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 🔼 Navigation Bar -->
+  <header>
+    <div class="logo">සුන්දර ලංකාව</div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home">මුල් පිටුව</a>
+      <a href="#gallery">පින්තූර</a>
+      <a href="#contact">සම්බන්ධ වන්න</a>
+      <button id="theme-toggle">🌙</button>
+      <style>
+        /* Reset & base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Noto Sans Sinhala', sans-serif;
+  background-color: #e6f2e6;
+  color: #2d3a2d;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode background & text */
+body.dark {
+  background-color: #1b2a1b;
+  color: #c8f2c8;
+}
+
+/* Header styling */
+header {
+  background: linear-gradient(90deg, #4caf50, #2e7d32);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: white;
+}
+
+/* Logo */
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 1.5px;
+  user-select: none;
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.nav-links a:hover {
+  color: #a5d6a7;
+}
+
+/* Theme toggle button */
+#theme-toggle {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+  margin-left: 1rem;
+  transition: color 0.3s ease;
+}
+
+#theme-toggle:hover {
+  color: #a5d6a7;
+}
+
+/* Hamburger menu */
+.hamburger {
+  display: none;
+  font-size: 2rem;
+  cursor: pointer;
+  user-select: none;
+  margin-left: 1rem;
+}
+
+/* Responsive for mobile */
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    right: -220px;
+    background-color: #4caf50;
+    height: calc(100% - 60px);
+    width: 220px;
+    flex-direction: column;
+    padding-top: 2rem;
+    gap: 1.5rem;
+    transition: right 0.3s ease-in-out;
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
+    z-index: 999;
+  }
+
+  .nav-links.open {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    margin-left: 1.5rem;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  #theme-toggle {
+    margin-left: 0;
+  }
+}
+
+      </style>
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <!-- 🏠 Home Section -->
+  <section id="home" class="section fade-in">
+    <h1>ආයුබෝවන්!</h1>
+    <p>මෙය වඩාත් සුන්දර සිංහල වෙබ් අඩවියකි. JavaScript, CSS සහ HTML එකට එකතු කරමින් ඔබට අලුත් දේවල් ඉගෙනගන්න උදව්වක්.</p>
+  </section>
+
+  <!-- 🖼️ Gallery Section -->
+  <section id="gallery" class="section fade-in">
+    <h2>පින්තූර</h2>
+    <div class="slider">
+      <img src="https://picsum.photos/id/1018/800/400" class="slide" />
+      <img src="https://picsum.photos/id/1025/800/400" class="slide" />
+      <img src="https://picsum.photos/id/1039/800/400" class="slide" />
+    </div>
+  </section>
+
+  <!-- 📩 Contact Section -->
+  <section id="contact" class="section fade-in">
+    <h2>අපව සම්බන්ධ කරන්න</h2>
+    <form id="contact-form">
+      <input type="text" name="name" placeholder="ඔබේ නම" required>
+      <input type="email" name="email" placeholder="Email ලිපිනය" required>
+      <textarea name="message" placeholder="ඔබේ පණිවිඩය" required></textarea>
+      <button type="submit">යවන්න</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 සුන්දර භූමිය. සියලුම හිමිකම් ඇවිරිණි.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
